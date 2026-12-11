@@ -1,0 +1,84 @@
+========================================================================
+1. DATASET
+========================================================================
+Reviews: 2000  positive: 1194  negative: 806
+Words per review: mean 16.4, min 3, max 37
+
+Preprocessing example:
+  raw   : The laksa wasn't good, and the waiter was rude!!! Sooo disappointed :(
+  tokens: ['laksa', 'not', 'NOT_good', 'waiter', 'rude', 'soo', 'disappoint', 'sadface']
+
+Train: 1600 reviews   Test (held out): 400 reviews
+
+========================================================================
+2. PREPROCESSING ABLATION (5-fold CV on the training set, alpha = 1)
+========================================================================
+configuration             vocab        CV acc   CV macro-F1  test acc  fresh acc
+tokens only                 323   0.935+-0.018    0.933+-0.019     0.927      0.800
++ stop-words                273   0.938+-0.016    0.936+-0.017     0.927      0.883
++ stop + stemming           259   0.922+-0.020    0.919+-0.020     0.910      0.867
++ stop + negation           332   0.952+-0.013    0.950+-0.014     0.938      0.917
++ stop + stem + neg         322   0.950+-0.012    0.948+-0.012     0.932      0.917
+stop + neg + bigrams       1591   0.978+-0.005    0.977+-0.005     0.968      0.933
+
+Selected configuration (by CV macro-F1 only): stop + neg + bigrams
+
+========================================================================
+3. TUNING THE SMOOTHING PARAMETER ALPHA (5-fold CV)
+========================================================================
+alpha=0.01   CV acc=0.9806  CV macro-F1=0.9798
+alpha=0.05   CV acc=0.9800  CV macro-F1=0.9792
+alpha=0.1    CV acc=0.9794  CV macro-F1=0.9785
+alpha=0.25   CV acc=0.9788  CV macro-F1=0.9779
+alpha=0.5    CV acc=0.9788  CV macro-F1=0.9779
+alpha=1.0    CV acc=0.9781  CV macro-F1=0.9772
+alpha=2.0    CV acc=0.9769  CV macro-F1=0.9759
+alpha=5.0    CV acc=0.9694  CV macro-F1=0.9680
+Best alpha: 0.01
+
+========================================================================
+4. FINAL MODEL: HELD-OUT TEST SET
+========================================================================
+Vocabulary size: 1591
+Accuracy 0.9675 (95% CI 0.945-0.981) | macro-F1 0.9660 | AUC 0.9693
+  negative  precision 0.981  recall 0.938  F1 0.959  (n=161)
+  positive  precision 0.959  recall 0.987  F1 0.973  (n=239)
+Confusion matrix [rows=true neg/pos, cols=pred neg/pos]: [[151, 10], [3, 236]]
+Top negative words: wrong_twice, wrong, order_wrong, twice, NOT_staff_not, NOT_flavour, NOT_finish, no_NOT_flavour, not_NOT_finish, tiny
+Top positive words: NOT_wait, loved, so, enjoyed, really_enjoyed, anyone, recommend_anyone, honestly, manager_kind, welcoming
+
+========================================================================
+5. CROSS-CHECK AND REFERENCE MODELS (same features, same split)
+========================================================================
+Majority-class baseline accuracy: 0.5975
+scikit-learn MultinomialNB agreement with my implementation: 1.0000 (max |probability difference| = 9.88e-15)
+Logistic Regression (reference): accuracy 0.9625, macro-F1 0.9606
+
+========================================================================
+6. ERROR ANALYSIS (test set)
+========================================================================
+13 of 400 test reviews misclassified (saved to test_set_misclassified.csv)
+  true=negative pred=positive | Best fish and chips I have had in a long time. Best satay I have had in a long time.
+  true=negative pred=positive | The noodle soup was scrumptious but the lamb chops arrived cold.
+  true=positive pred=negative | Not worth the price. I would not recommend this place. Tried it after seeing photos online. Save your money an
+  true=negative pred=positive | The staff were friendly but the roti canai arrived cold!!!
+  true=negative pred=positive | sat outside near the entrance. not bad at all. can't wait to return.
+  accuracy, contains negation               : 0.967  (n=209)
+  accuracy, no negation                     : 0.969  (n=191)
+  accuracy, contains 'but' (mixed opinion)  : 0.944  (n=71)
+  accuracy, no 'but'                        : 0.973  (n=329)
+Learning curve (training size -> test accuracy): 160:0.935, 320:0.963, 640:0.968, 960:0.968, 1280:0.965, 1600:0.968
+
+========================================================================
+7. UNSEEN (FRESH) REVIEWS: LABELLING AND VALIDATION
+========================================================================
+Fresh reviews: 60; predicted negative (call-back list): 26
+Accuracy 0.9333 (95% CI 0.841-0.974) | macro-F1 0.9321 | AUC 0.9762
+  negative  precision 0.923  recall 0.923  F1 0.923  (n=26)
+  positive  precision 0.941  recall 0.941  F1 0.941  (n=34)
+Confusion matrix [rows=true neg/pos, cols=pred neg/pos]: [[24, 2], [2, 32]]
+Misclassified fresh reviews (4):
+  true=positive pred=negative P(pos)=0.02 | I don't usually write reviews but this place deserves one. Brilliant food, brilliant staff.
+  true=negative pred=positive P(pos)=0.57 | Service was a joke. We had to ask three times for water.
+  true=positive pred=negative P(pos)=0.30 | The char kuey teow had proper wok hei. Better than most places in town.
+  true=negative pred=positive P(pos)=1.00 | I'm sorry to say it was a letdown. Everything tasted reheated and the staff were indifferent.

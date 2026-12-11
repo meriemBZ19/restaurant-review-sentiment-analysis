@@ -1,0 +1,465 @@
+{
+  "dataset": {
+    "n": 2000,
+    "n_pos": 1194,
+    "n_neg": 806,
+    "len_mean": 16.4385,
+    "len_min": 3,
+    "len_max": 37
+  },
+  "preprocess_example": {
+    "raw": "The laksa wasn't good, and the waiter was rude!!! Sooo disappointed :(",
+    "tokens": [
+      "laksa",
+      "not",
+      "NOT_good",
+      "waiter",
+      "rude",
+      "soo",
+      "disappoint",
+      "sadface"
+    ]
+  },
+  "split": {
+    "train": 1600,
+    "test": 400,
+    "train_pos": 955,
+    "test_pos": 239
+  },
+  "ablation": [
+    {
+      "name": "tokens only",
+      "config": {
+        "remove_stopwords": false,
+        "stem": false,
+        "mark_negation": false,
+        "negation_window": 3
+      },
+      "ngram": [
+        1,
+        1
+      ],
+      "vocab": 323,
+      "acc_mean": 0.9349999999999999,
+      "acc_std": 0.018157298807917433,
+      "f1_mean": 0.9325568419355428,
+      "f1_std": 0.018903661011148796,
+      "test_acc": 0.9275,
+      "fresh_acc": 0.8
+    },
+    {
+      "name": "+ stop-words",
+      "config": {
+        "remove_stopwords": true,
+        "stem": false,
+        "mark_negation": false,
+        "negation_window": 3
+      },
+      "ngram": [
+        1,
+        1
+      ],
+      "vocab": 273,
+      "acc_mean": 0.938125,
+      "acc_std": 0.015983389815680503,
+      "f1_mean": 0.9356521710222026,
+      "f1_std": 0.016763093195289385,
+      "test_acc": 0.9275,
+      "fresh_acc": 0.8833333333333333
+    },
+    {
+      "name": "+ stop + stemming",
+      "config": {
+        "remove_stopwords": true,
+        "stem": true,
+        "mark_negation": false,
+        "negation_window": 3
+      },
+      "ngram": [
+        1,
+        1
+      ],
+      "vocab": 259,
+      "acc_mean": 0.9225,
+      "acc_std": 0.019505608167909038,
+      "f1_mean": 0.9194006008100327,
+      "f1_std": 0.020417481409994352,
+      "test_acc": 0.91,
+      "fresh_acc": 0.8666666666666667
+    },
+    {
+      "name": "+ stop + negation",
+      "config": {
+        "remove_stopwords": true,
+        "stem": false,
+        "mark_negation": true,
+        "negation_window": 3
+      },
+      "ngram": [
+        1,
+        1
+      ],
+      "vocab": 332,
+      "acc_mean": 0.9518749999999999,
+      "acc_std": 0.013199195051214302,
+      "f1_mean": 0.9497062716586591,
+      "f1_std": 0.014042236488584249,
+      "test_acc": 0.9375,
+      "fresh_acc": 0.9166666666666666
+    },
+    {
+      "name": "+ stop + stem + neg",
+      "config": {
+        "remove_stopwords": true,
+        "stem": true,
+        "mark_negation": true,
+        "negation_window": 3
+      },
+      "ngram": [
+        1,
+        1
+      ],
+      "vocab": 322,
+      "acc_mean": 0.95,
+      "acc_std": 0.011692679333668583,
+      "f1_mean": 0.9476531384356688,
+      "f1_std": 0.012420939071598852,
+      "test_acc": 0.9325,
+      "fresh_acc": 0.9166666666666666
+    },
+    {
+      "name": "stop + neg + bigrams",
+      "config": {
+        "remove_stopwords": true,
+        "stem": false,
+        "mark_negation": true,
+        "negation_window": 3
+      },
+      "ngram": [
+        1,
+        2
+      ],
+      "vocab": 1591,
+      "acc_mean": 0.978125,
+      "acc_std": 0.004841229182759255,
+      "f1_mean": 0.9772190507914559,
+      "f1_std": 0.005042824435505919,
+      "test_acc": 0.9675,
+      "fresh_acc": 0.9333333333333333
+    }
+  ],
+  "chosen": {
+    "index": 5,
+    "name": "stop + neg + bigrams"
+  },
+  "alpha_search": [
+    {
+      "alpha": 0.01,
+      "acc_mean": 0.9806250000000001,
+      "acc_std": 0.00459279326771844,
+      "f1_mean": 0.979843349498456,
+      "f1_std": 0.004777822456203312
+    },
+    {
+      "alpha": 0.05,
+      "acc_mean": 0.9800000000000001,
+      "acc_std": 0.004238956239453267,
+      "f1_mean": 0.979189925363342,
+      "f1_std": 0.004402640277037501
+    },
+    {
+      "alpha": 0.1,
+      "acc_mean": 0.9793749999999999,
+      "acc_std": 0.005448623679425832,
+      "f1_mean": 0.9785313236736644,
+      "f1_std": 0.005678672189059405
+    },
+    {
+      "alpha": 0.25,
+      "acc_mean": 0.97875,
+      "acc_std": 0.004999999999999982,
+      "f1_mean": 0.9778742004166039,
+      "f1_std": 0.005213277925240052
+    },
+    {
+      "alpha": 0.5,
+      "acc_mean": 0.97875,
+      "acc_std": 0.004999999999999982,
+      "f1_mean": 0.9778742004166039,
+      "f1_std": 0.005213277925240052
+    },
+    {
+      "alpha": 1.0,
+      "acc_mean": 0.978125,
+      "acc_std": 0.004841229182759255,
+      "f1_mean": 0.9772190507914559,
+      "f1_std": 0.005042824435505919
+    },
+    {
+      "alpha": 2.0,
+      "acc_mean": 0.976875,
+      "acc_std": 0.005796011559684821,
+      "f1_mean": 0.9759015692533861,
+      "f1_std": 0.006055589901792104
+    },
+    {
+      "alpha": 5.0,
+      "acc_mean": 0.969375,
+      "acc_std": 0.009960860906568263,
+      "f1_mean": 0.967961927668297,
+      "f1_std": 0.01049680051841306
+    }
+  ],
+  "best_alpha": 0.01,
+  "test": {
+    "accuracy": 0.9675,
+    "per_class": {
+      "0": {
+        "precision": 0.9805194805194806,
+        "recall": 0.937888198757764,
+        "f1": 0.9587301587301588,
+        "support": 161
+      },
+      "1": {
+        "precision": 0.959349593495935,
+        "recall": 0.9874476987447699,
+        "f1": 0.9731958762886598,
+        "support": 239
+      }
+    },
+    "macro_precision": 0.9699345370077077,
+    "macro_recall": 0.9626679487512669,
+    "macro_f1": 0.9659630175094093,
+    "confusion_matrix": [
+      [
+        151,
+        10
+      ],
+      [
+        3,
+        236
+      ]
+    ],
+    "auc": 0.9692819459965176,
+    "acc_ci": [
+      0.9451953401262605,
+      0.9809103409130382
+    ]
+  },
+  "vocab_size": 1591,
+  "top_negative_words": [
+    [
+      "wrong_twice",
+      -8.73777212503384
+    ],
+    [
+      "wrong",
+      -8.73777212503384
+    ],
+    [
+      "order_wrong",
+      -8.73777212503384
+    ],
+    [
+      "twice",
+      -8.73777212503384
+    ],
+    [
+      "NOT_staff_not",
+      -8.712460725683261
+    ],
+    [
+      "NOT_flavour",
+      -8.686491985165855
+    ],
+    [
+      "NOT_finish",
+      -8.686491985165855
+    ],
+    [
+      "no_NOT_flavour",
+      -8.686491985165855
+    ],
+    [
+      "not_NOT_finish",
+      -8.686491985165855
+    ],
+    [
+      "tiny",
+      -8.632439379825481
+    ],
+    [
+      "not_NOT_care",
+      -8.632439379825481
+    ],
+    [
+      "not_NOT_hot",
+      -8.632439379825481
+    ]
+  ],
+  "top_positive_words": [
+    [
+      "NOT_wait",
+      8.661618445080482
+    ],
+    [
+      "loved",
+      8.479319107793032
+    ],
+    [
+      "so",
+      8.479319107793032
+    ],
+    [
+      "enjoyed",
+      8.272735454975248
+    ],
+    [
+      "really_enjoyed",
+      8.256208884812908
+    ],
+    [
+      "anyone",
+      8.204924360854978
+    ],
+    [
+      "recommend_anyone",
+      8.204924360854978
+    ],
+    [
+      "honestly",
+      8.187227916033226
+    ],
+    [
+      "manager_kind",
+      8.150866884416287
+    ],
+    [
+      "welcoming",
+      8.150866884416287
+    ],
+    [
+      "no_NOT_wait",
+      8.150866884416287
+    ],
+    [
+      "kind",
+      8.150866884416287
+    ]
+  ],
+  "baseline_acc": 0.5975,
+  "sklearn_check": {
+    "agreement": 1.0,
+    "max_prob_diff": 9.880984919163893e-15
+  },
+  "logreg": {
+    "accuracy": 0.9625,
+    "macro_f1": 0.9606379279805288
+  },
+  "groups": {
+    "contains negation": {
+      "n": 209,
+      "accuracy": 0.9665071770334929
+    },
+    "no negation": {
+      "n": 191,
+      "accuracy": 0.9685863874345549
+    },
+    "contains 'but' (mixed opinion)": {
+      "n": 71,
+      "accuracy": 0.9436619718309859
+    },
+    "no 'but'": {
+      "n": 329,
+      "accuracy": 0.9726443768996961
+    }
+  },
+  "learning_curve": [
+    {
+      "n_train": 160,
+      "test_acc": 0.935
+    },
+    {
+      "n_train": 320,
+      "test_acc": 0.9625
+    },
+    {
+      "n_train": 640,
+      "test_acc": 0.9675
+    },
+    {
+      "n_train": 960,
+      "test_acc": 0.9675
+    },
+    {
+      "n_train": 1280,
+      "test_acc": 0.965
+    },
+    {
+      "n_train": 1600,
+      "test_acc": 0.9675
+    }
+  ],
+  "fresh": {
+    "accuracy": 0.9333333333333333,
+    "per_class": {
+      "0": {
+        "precision": 0.9230769230769231,
+        "recall": 0.9230769230769231,
+        "f1": 0.9230769230769231,
+        "support": 26
+      },
+      "1": {
+        "precision": 0.9411764705882353,
+        "recall": 0.9411764705882353,
+        "f1": 0.9411764705882353,
+        "support": 34
+      }
+    },
+    "macro_precision": 0.9321266968325792,
+    "macro_recall": 0.9321266968325792,
+    "macro_f1": 0.9321266968325792,
+    "confusion_matrix": [
+      [
+        24,
+        2
+      ],
+      [
+        2,
+        32
+      ]
+    ],
+    "auc": 0.9762443438914027,
+    "n": 60,
+    "acc_ci": [
+      0.8407442010623228,
+      0.973771725856802
+    ]
+  },
+  "fresh_errors": [
+    {
+      "review": "I don't usually write reviews but this place deserves one. Brilliant food, brilliant staff.",
+      "true": 1,
+      "pred": 0,
+      "prob_positive": 0.0168
+    },
+    {
+      "review": "Service was a joke. We had to ask three times for water.",
+      "true": 0,
+      "pred": 1,
+      "prob_positive": 0.5743
+    },
+    {
+      "review": "The char kuey teow had proper wok hei. Better than most places in town.",
+      "true": 1,
+      "pred": 0,
+      "prob_positive": 0.3045
+    },
+    {
+      "review": "I'm sorry to say it was a letdown. Everything tasted reheated and the staff were indifferent.",
+      "true": 0,
+      "pred": 1,
+      "prob_positive": 0.9974
+    }
+  ]
+}

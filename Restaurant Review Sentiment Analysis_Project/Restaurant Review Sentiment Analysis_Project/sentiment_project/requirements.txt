@@ -1,0 +1,12 @@
+# Name        : Meriem Boudebza
+# Student ID  : SCSJ2400312
+# Module      : 6COM2000 Advanced Artificial Intelligence (Project)
+# File        : requirements.txt
+
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+# scikit-learn is OPTIONAL: it is only used to cross-check the from-scratch
+# Naive Bayes and to train a Logistic Regression reference model.
+scikit-learn>=1.3
