@@ -209,6 +209,8 @@ Through this project, I explored:
 
 **Meriem Boudebza**
 
+BSc Computer Science (AI), SEGi University / University of Hertfordshire
+
 Computer Science – Artificial Intelligence Student
 
 **Module:** 6COM2000 – Advanced Artificial Intelligence
